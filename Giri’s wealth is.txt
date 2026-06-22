@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Giri Wealth OS</title>
+    
+    <!-- PWA iOS Specific Optimization -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Giri Wealth">
+    
+    <!-- Tailwind CSS & FontAwesome Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
+            user-select: none;
+        }
+        /* Hide scrollbars for a clean native look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 pb-28 min-h-screen flex flex-col justify-between">
+
+    <!-- Sticky Native Header -->
+    <header class="sticky top-0 bg-slate-950/80 backdrop-blur-lg border-b border-slate-900 px-4 pt-7 pb-4 flex justify-between items-center z-50">
+        <div>
+            <h1 class="text-xl font-bold tracking-tight text-emerald-400">Giri Wealth OS</h1>
+            <p class="text-[11px] text-slate-400 font-medium tracking-wide uppercase">Know your money • Grow your wealth</p>
+        </div>
+        <div class="bg-slate-900 h-9 w-9 rounded-full flex items-center justify-center border border-slate-800 shadow-inner">
+            <i class="fa-solid fa-user text-sm text-emerald-400"></i>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Application Container -->
+    <main class="flex-1 p-4 max-w-md w-full mx-auto space-y-6">
+
+        <!-- TAB 1: WEALTH DASHBOARD -->
+        <div id="tab-wealth" class="app-tab space-y-6">
+            <!-- Net Worth Hero Card -->
+            <section class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 border border-slate-800/80 rounded-2xl p-5 shadow-xl">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Estimated Net Worth</span>
+                    <span class="bg-emerald-500/10 text-emerald-400 text-xs px-2.5 py-1 rounded-full font-semibold border border-emerald-500/20">
+                        Health Score: 82
+                    </span>
+                </div>
+                <div class="space-y-1">
+                    <h2 class="text-3xl font-black tracking-tight text-white">₹1,20,000<span class="text-xs font-normal text-slate-400 ml-1">+ Invest/Cash</span></h2>
+                    <p class="text-xs text-rose-400 flex items-center gap-1.5 font-medium">
+                        <i class="fa-solid fa-circle-down text-[10px]"></i> Liabilities: ₹7,12,000 (Gold Loan)
+                    </p>
+                </div>
+            </section>
+
+            <!-- Cash Flow Snapshot -->
+            <section class="grid grid-cols-2 gap-3">
+                <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 shadow-sm">
+                    <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1">Monthly Income</p>
+                    <p class="text-xl font-extrabold text-emerald-400">₹1,88,900</p>
+                    <span class="text-[10px] text-slate-500 font-medium block mt-1">Salary + Travel Biz</span>
+                </div>
+                <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 shadow-sm">
+                    <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1">Monthly Investments</p>
+                    <p class="text-xl font-extrabold text-blue-400">₹26,000</p>
+                    <span class="text-[10px] text-slate-500 font-medium block mt-1">SIP, Stocks, Chit</span>
+                </div>
+            </section>
+
+            <!-- Mini Gold Loan Calculator Integration -->
+            <section class="bg-slate-900/40 border border-slate-800 rounded-2xl p-4 space-y-3">
+                <div class="flex items-center gap-2 text-amber-400">
+                    <i class="fa-solid fa-calculator"></i>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Gold Loan Payoff Assistant</h3>
+                </div>
+                <div class="space-y-2">
+                    <div>
+                        <label class="text-[11px] text-slate-400 block mb-1">Assume Annual Interest Rate (%)</label>
+                        <input type="number" id="calc-interest" value="8.5" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-sm font-semibold text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <button onclick="calculateGoldLoan()" class="w-full bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 text-xs font-bold py-2.5 rounded-lg border border-amber-500/20 transition">
+                        Calculate Interest Accrual
+                    </button>
+                    <p id="calc-result" class="text-xs text-slate-400 text-center mt-1 italic hidden"></p>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 2: TRAVEL BUSINESS -->
+        <div id="tab-travel" class="app-tab space-y-6 hidden">
+            <section class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-lg font-bold text-white">Fleet Operations</h2>
+                    <p class="text-xs text-slate-400">Performance tracking for your 3 active vehicles</p>
+                </div>
+                <span class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-2.5 py-1 rounded border border-emerald-500/20">₹18,900/mo Profit</span>
+            </section>
+
+            <!-- Car Cards Structure -->
+            <div class="space-y-3">
+                <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 space-y-3 shadow-sm">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm font-bold text-white"><i class="fa-solid fa-car text-emerald-400 mr-2"></i>Car 1 (Sedan)</span>
+                        <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-bold uppercase tracking-wide">Top Margin</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center text-xs pt-1">
+                        <div class="bg-slate-950 p-2 rounded border border-slate-800/60"><p class="text-slate-500 text-[9px] uppercase">Revenue</p><p class="font-bold text-slate-200">₹45,000</p></div>
+                        <div class="bg-slate-950 p-2 rounded border border-slate-800/60"><p class="text-slate-500 text-[9px] uppercase">Expenses</p><p class="font-bold text-rose-400">₹32,000</p></div>
+                        <div class="bg-slate-950 p-2 rounded border border-slate-800/60"><p class="text-slate-500 text-[9px] uppercase">Net Profit</p><p class="font-bold text-emerald-400">₹13,000</p></div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 space-y-3 shadow-sm">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm font-bold text-white"><i class="fa-solid fa-car text-blue-400 mr-2"></i>Car 2 (SUV)</span>
+                        <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-bold uppercase tracking-wide">Steady</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center text-xs pt-1">
+                        <div class="bg-slate-950 p-2 rounded border border-slate-800/60"><p class="text-slate-500 text-[9px] uppercase">Revenue</p><p class="font-bold text-slate-200">₹52,000</p></div>
+                        <div class="bg-slate-950 p-2 rounded border border-slate-800/60"><p class="text-slate-500 text-[9px] uppercase">Expenses</p><p class="font-bold text-rose-400">₹46,100</p></div>
+                        <div class="bg-slate-950 p-2 rounded border border-slate-800/60"><p class="text-slate-500 text-[9px] uppercase">Net Profit</p><p class="font-bold text-emerald-400">₹5,950</p></div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 space-y-3 shadow-sm">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm font-bold text-white"><i class="fa-solid fa-car text-amber-400 mr-2"></i>Car 3 (Hatchback)</span>
+                        <span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded font-bold uppercase tracking-wide">Maintenance due</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center text-xs pt-1">
+                        <div class="bg-slate-950 p-2 rounded border border-slate-800/60"><p class="text-slate-500 text-[9px] uppercase">Revenue</p><p class="font-bold text-slate-200">₹30,000</p></div>
+                        <div class="bg-slate-950 p-2 rounded border border-slate-800/60"><p class="text-slate-500 text-[9px] uppercase">Expenses</p><p class="font-bold text-rose-400">₹30,050</p></div>
+                        <div class="bg-slate-950 p-2 rounded border border-slate-800/60"><p class="text-slate-500 text-[9px] uppercase">Net Profit</p><p class="font-bold text-rose-400">-₹50</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: SALES CRM -->
+        <div id="tab-crm" class="app-tab space-y-6 hidden">
+            <div>
+                <h2 class="text-lg font-bold text-white">Sales CRM & Pipelines</h2>
+                <p class="text-xs text-slate-400">Track client interaction, quotes, and target commissions</p>
+            </div>
+
+            <!-- Interactive CRM Logger -->
+            <section class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 space-y-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Quick Log Client Interaction</h3>
+                <div class="space-y-2">
+                    <input type="text" id="crm-client" placeholder="Client / Company Name" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    <select id="crm-stage" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                        <option value="Lead Discovered">Lead Discovered</option>
+                        <option value="Quotation Submitted">Quotation Submitted</option>
+                        <option value="Follow-up Needed">Follow-up Needed</option>
+                        <option value="Deal Closed Won">Deal Closed Won</option>
+                    </select>
+                    <button onclick="logCrmEntry()" class="w-full bg-emerald-500 text-slate-950 font-bold text-xs py-2.5 rounded-lg transition hover:bg-emerald-400">
+                        Save Interaction Node
+                    </button>
+                </div>
+                <div id="crm-log-status" class="text-[11px] text-emerald-400 text-center hidden font-medium"></div>
+            </section>
+        </div>
+
+        <!-- TAB 4: AI FINANCIAL ADVISOR -->
+        <div id="tab-ai" class="app-tab space-y-4 hidden">
+            <div>
+                <h2 class="text-lg font-bold text-white">AI Financial Advisor</h2>
+                <p class="text-xs text-slate-400">Evaluate scenario projections using your base balance sheet data</p>
+            </div>
+
+            <!-- Built-in Interactive Advisor Simulation Engine -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+                <p class="text-xs font-semibold text-slate-400">Select an analytics request scenario to process:</p>
+                <div class="space-y-2">
+                    <button onclick="simulateAi('house')" class="w-full text-left bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-lg p-3 text-xs flex justify-between items-center transition">
+                        <span>“Can I buy a ₹75 lakh house next year?”</span>
+                        <i class="fa-solid fa-chevron-right text-slate-600"></i>
+                    </button>
+                    <button onclick="simulateAi('loan')" class="w-full text-left bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-lg p-3 text-xs flex justify-between items-center transition">
+                        <span>“Should I close my gold loan or invest?”</span>
+                        <i class="fa-solid fa-chevron-right text-slate-600"></i>
+                    </button>
+                    <button onclick="simulateAi('tenyear')" class="w-full text-left bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-lg p-3 text-xs flex justify-between items-center transition">
+                        <span>“What will my net worth be in 10 years?”</span>
+                        <i class="fa-solid fa-chevron-right text-slate-600"></i>
+                    </button>
+                </div>
+
+                <div id="ai-response-box" class="mt-4 p-3 bg-emerald-500/5 border border-emerald-500/10 rounded-xl hidden">
+                    <div class="flex items-center gap-1.5 text-emerald-400 font-bold text-[11px] mb-1.5 uppercase tracking-wider">
+                        <i class="fa-solid fa-robot"></i> Engine Output Assessment
+                    </div>
+                    <p id="ai-response-text" class="text-xs text-slate-300 leading-relaxed"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: SECURE VAULT -->
+        <div id="tab-vault" class="app-tab space-y-6 hidden">
+            <div>
+                <h2 class="text-lg font-bold text-white">Documents Vault</h2>
+                <p class="text-xs text-slate-400">Encrypted mock sandbox architecture for essential records</p>
+            </div>
+
+            <!-- Document List Grid with Sensitive Identification Placeholders -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <div class="bg-slate-900/60 border border-slate-800 p-3.5 rounded-xl flex items-center gap-3">
+                    <i class="fa-solid fa-id-card text-emerald-400 text-xl"></i>
+                    <div>
+                        <p class="text-xs font-bold text-white">PAN Card</p>
+                        <p class="text-[10px] text-slate-500 font-medium">Verified Active</p>
+                    </div>
+                </div>
+                <div class="bg-slate-900/60 border border-slate-800 p-3.5 rounded-xl flex items-center gap-3">
+                    <i class="fa-solid fa-fingerprint text-emerald-500 text-xl"></i>
+                    <div>
+                        <p class="text-xs font-bold text-white">Aadhaar Card</p>
+                        <p class="text-[10px] text-slate-500 font-medium">[Securely Redacted]</p>
+                    </div>
+                </div>
+                <div class="bg-slate-900/60 border border-slate-800 p-3.5 rounded-xl flex items-center gap-3">
+                    <i class="fa-solid fa-passport text-blue-400 text-xl"></i>
+                    <div>
+                        <p class="text-xs font-bold text-white">Passport</p>
+                        <p class="text-[10px] text-slate-500 font-medium">Valid thru 2032</p>
+                    </div>
+                </div>
+                <div class="bg-slate-900/60 border border-slate-800 p-3.5 rounded-xl flex items-center gap-3">
+                    <i class="fa-solid fa-file-shield text-amber-400 text-xl"></i>
+                    <div>
+                        <p class="text-xs font-bold text-white">Vehicle RCs</p>
+                        <p class="text-[10px] text-slate-500 font-medium">3 Files Bound</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/30 border border-dashed border-slate-800 rounded-xl p-6 text-center text-xs text-slate-500">
+                <i class="fa-solid fa-lock text-xl mb-2 block text-slate-600"></i>
+                End-to-end sandbox runtime storage configuration active. All browser-level sessions are isolated.
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Fixed Modern Dock Navigation Component for iOS Safari App Experience -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-slate-950/90 backdrop-blur-xl border-t border-slate-900 px-4 pt-2.5 pb-6 flex justify-between items-center z-50 max-w-md mx-auto">
+        <button onclick="switchTab('wealth', this)" class="nav-btn flex flex-col items-center gap-1 w-16 text-emerald-400 transition">
+            <i class="fa-solid fa-chart-pie text-lg"></i>
+            <span class="text-[9px] font-bold uppercase tracking-wider">Wealth</span>
+        </button>
+        <button onclick="switchTab('travel', this)" class="nav-btn flex flex-col items-center gap-1 w-16 text-slate-500 transition hover:text-slate-300">
+            <i class="fa-solid fa-car text-lg"></i>
+            <span class="text-[9px] font-bold uppercase tracking-wider">Travel</span>
+        </button>
+        <button onclick="switchTab('crm', this)" class="nav-btn flex flex-col items-center gap-1 w-16 text-slate-500 transition hover:text-slate-300">
+            <i class="fa-solid fa-address-book text-lg"></i>
+            <span class="text-[9px] font-bold uppercase tracking-wider">CRM</span>
+        </button>
+        <button onclick="switchTab('ai', this)" class="nav-btn flex flex-col items-center gap-1 w-16 text-slate-500 transition hover:text-slate-300">
+            <i class="fa-solid fa-robot text-lg"></i>
+            <span class="text-[9px] font-bold uppercase tracking-wider">AI Guard</span>
+        </button>
+        <button onclick="switchTab('vault', this)" class="nav-btn flex flex-col items-center gap-1 w-16 text-slate-500 transition hover:text-slate-300">
+            <i class="fa-solid fa-vault text-lg"></i>
+            <span class="text-[9px] font-bold uppercase tracking-wider">Vault</span>
+        </button>
+    </nav>
+
+    <!-- App JavaScript Logic Engines -->
+    <script>
+        // Tab Router Implementation
+        function switchTab(tabId, element) {
+            // Hide all views
+            document.querySelectorAll('.app-tab').forEach(tab => tab.classList.add('hidden'));
+            // Un-hide target view
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            
+            // Clear current active styles from navigation dock
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-emerald-400');
+                btn.classList.add('text-slate-500');
+            });
+            
+            // Highlight current selection
+            element.classList.remove('text-slate-500');
+            element.classList.add('text-emerald-400');
+        }
+
+        // Phase 1: Live Local Gold Loan Balance Calculator
+        function calculateGoldLoan() {
+            const principal = 712000;
+            const annualRate = parseFloat(document.getElementById('calc-interest').value) || 8.5;
+            const monthlyInterest = (principal * (annualRate / 100)) / 12;
+            
+            const resultBox = document.getElementById('calc-result');
+            resultBox.innerText = `Your outstanding balance accrues approx. ₹${Math.round(monthlyInterest).toLocaleString('en-IN')} in interest every single month.`;
+            resultBox.classList.remove('hidden');
+        }
+
+        // Sales CRM Section Feature Logger
+        function logCrmEntry() {
+            const client = document.getElementById('crm-client').value.trim();
+            const stage = document.getElementById('crm-stage').value;
+            const statusBox = document.getElementById('crm-log-status');
+            
+            if(!client) {
+                statusBox.innerText = "Please enter a valid client parameter line.";
+                statusBox.classList.remove('text-emerald-400');
+                statusBox.classList.add('text-rose-400');
+                statusBox.classList.remove('hidden');
+                return;
+            }
+            
+            statusBox.innerText = `Successfully recorded pipeline update for "${client}" → (${stage}).`;
+            statusBox.classList.remove('text-rose-400');
+            statusBox.classList.add('text-emerald-400');
+            statusBox.classList.remove('hidden');
+            document.getElementById('crm-client').value = '';
+        }
+
+        // Phase 3: Financial Analytics Strategy Engine Emulator
+        function simulateAi(scenario) {
+            const textElement = document.getElementById('ai-response-text');
+            const boxElement = document.getElementById('ai-response-box');
+            boxElement.classList.remove('hidden');
+            
+            let insights = "";
+            if(scenario === 'house') {
+                insights = "A ₹75 Lakh property purchase requires approx. ₹15 Lakhs up-front equity downpayment. Based on your current net monthly savings run-rate derived from your total incoming capital stream of ₹1,88,900, your allocation capacity is constrained by the ₹7,12,000 outstanding Gold Loan liability exposure. Recommendation: Defer real estate expansion until liabilities clear or primary fleet earnings improve.";
+            } else if (scenario === 'loan') {
+                insights = "Your current portfolio commitments total ₹26,000 per month. If your market asset returns do not cleanly beat the compounding interest rate parameters on your ₹7,12,000 Gold Loan, capital should instantly pivot to debt reduction to guarantee a direct risk-free return matching the debt rate.";
+            } else if (scenario === 'tenyear') {
+                insights = "Assuming asset growth stays compound-stabilized at 12% across your SIP / stock blocks and your active monthly investments continue at ₹26,000, your baseline projections position you to cross nominal milestone assets within 8.5 years, provided the Gold Loan leverage liability drag is eradicated within Phase 1-2.";
+            }
+            
+            textElement.innerText = insights;
+        }
+    </script>
+</body>
+</html>
